@@ -1,0 +1,9 @@
+*.asv
+*.mex*
+slprj/
+*.autosave
+~$*
+
+# Khong dua len GitHub
+KeHoach_DoAn.md
+DoAnPPT_Matlab 2023.pdf
