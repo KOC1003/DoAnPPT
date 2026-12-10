@@ -1,0 +1,12 @@
+digraph G { graph [fontname="DejaVu Sans", dpi=150, nodesep=0.3, ranksep=0.3]; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#eef4fb"]; edge [fontname="DejaVu Sans", fontsize=10]; bd [label="Bắt đầu", shape=oval, fillcolor="#d5e8d4"]; kt [label="Kết thúc", shape=oval, fillcolor="#d5e8d4"];
+in [label="Nhập f(x), a, b, ε", shape=parallelogram];
+s0 [label="Tính gần đúng f'(x), f''(x) bằng xấp xỉ trung tâm"];
+c0 [label="f(a)·f''(a) > 0 ?", shape=diamond, fillcolor="#fff2cc"];
+xa [label="x0 = a"]; c00 [label="f(b)·f''(b) > 0 ?", shape=diamond, fillcolor="#fff2cc"];
+xb [label="x0 = b"]; xm [label="x0 = (a + b)/2"];
+s1 [label="x1 = x0 - f(x0)/f'(x0), n = n + 1"];
+c1 [label="|x1 - x0| < ε ?", shape=diamond, fillcolor="#fff2cc"];
+s2 [label="x0 = x1"];
+out [label="Xuất nghiệm x1, số lần lặp n", shape=parallelogram];
+bd->in->s0->c0; c0->xa [label="Đúng"]; c0->c00 [label="Sai"]; c00->xb [label="Đúng"]; c00->xm [label="Sai"];
+xa->s1; xb->s1; xm->s1; s1->c1; c1->out [label="Đúng"]; c1->s2 [label="Sai"]; s2->s1; out->kt; }

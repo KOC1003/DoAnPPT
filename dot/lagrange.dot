@@ -1,0 +1,9 @@
+digraph G { graph [fontname="DejaVu Sans", dpi=150, nodesep=0.3, ranksep=0.3]; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#eef4fb"]; edge [fontname="DejaVu Sans", fontsize=10]; bd [label="Bắt đầu", shape=oval, fillcolor="#d5e8d4"]; kt [label="Kết thúc", shape=oval, fillcolor="#d5e8d4"];
+in [label="Nhập x, y, xp", shape=parallelogram];
+ck [label="Kiểm tra dữ liệu"];
+s0 [label="P = 0, i = 1"];
+s1 [label="L_i(x) = ∏ (x - xj)/(xi - xj), j ≠ i"];
+s2 [label="P = P + yi·L_i(x), i = i + 1"];
+c1 [label="i ≤ n ?", shape=diamond, fillcolor="#fff2cc"];
+out [label="Xuất P(x) và P(xp)", shape=parallelogram];
+bd->in->ck->s0->s1->s2->c1; c1->s1 [label="Đúng"]; c1->out [label="Sai"]; out->kt; }

@@ -1,0 +1,9 @@
+digraph G { graph [fontname="DejaVu Sans", dpi=150, nodesep=0.3, ranksep=0.3]; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#eef4fb"]; edge [fontname="DejaVu Sans", fontsize=10]; bd [label="Bắt đầu", shape=oval, fillcolor="#d5e8d4"]; kt [label="Kết thúc", shape=oval, fillcolor="#d5e8d4"];
+in [label="Chọn nguồn, phương pháp (tiến/lùi/trung tâm),\nsai số O(h)/O(h²), bậc đạo hàm, x0", shape=parallelogram];
+hs [label="Tra bảng hệ số (HeSoDaoHam):\nk·h^m·f^(m)(x0) ≈ Σ c_i·f(x0 + s_i·h)\n(lùi = tiến với h → -h)"];
+n [label="Nguồn ?", shape=diamond, fillcolor="#fff2cc"];
+f [label="Hàm số: tính f(x0 + s_i·h) trực tiếp"];
+dl [label="Dữ liệu: kiểm tra x cách đều, x0 là nút,\nđủ điểm trước/sau; lấy y tại các nút x0 + s_i·h"];
+t [label="f^(m)(x0) ≈ Σ c_i·f_i / (k·h^m)"];
+out [label="Xuất kết quả, bảng so sánh, đồ thị tiếp tuyến", shape=parallelogram];
+bd->in->hs->n; n->f [label="Hàm số"]; n->dl [label="Dữ liệu x, y"]; f->t; dl->t; t->out->kt; }

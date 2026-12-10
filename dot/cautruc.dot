@@ -1,0 +1,9 @@
+digraph G { graph [fontname="DejaVu Sans", dpi=150, rankdir=LR, nodesep=0.25]; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#eef4fb"];
+app [label="DoAnPPT.m\n(giao diện 6 tab)", fillcolor="#dae8fc"];
+doc [label="DocHam, DocVector\n(đọc dữ liệu nhập)"];
+n [label="Tab Nghiệm\nChiaDoi, Lap, TaoHamLap,\nUocLuongHeSoCo, TiepTuyen"];
+ns [label="Tab Nội suy\nBangTySaiPhan, NoiSuyNewton, GiaTriNewton,\nNoiSuyLagrange, GiaTriLagrange, DaThucThanhChuoi"];
+hq [label="Tab Hồi quy\nHoiQuyTuyenTinh, HoiQuyHamMu,\nHoiQuyMuE, HoiQuyLogarit, HeSoXacDinh"];
+dh [label="Tab Đạo hàm\nHeSoDaoHam, DaoHamHam,\nDaoHamDuLieu, DaoHamNoiSuy"];
+tp [label="Tab Tích phân\nTichPhanHinhThang, TichPhanSimpson13,\nTichPhanSimpson38, TichPhanDuLieu"];
+app->doc; app->n; app->ns; app->hq; app->dh; app->tp; }

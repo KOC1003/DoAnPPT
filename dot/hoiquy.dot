@@ -1,0 +1,10 @@
+digraph G { graph [fontname="DejaVu Sans", dpi=150, nodesep=0.3, ranksep=0.3]; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#eef4fb"]; edge [fontname="DejaVu Sans", fontsize=10]; bd [label="Bắt đầu", shape=oval, fillcolor="#d5e8d4"]; kt [label="Kết thúc", shape=oval, fillcolor="#d5e8d4"];
+in [label="Nhập x, y, chọn mô hình", shape=parallelogram];
+m [label="Mô hình ?", shape=diamond, fillcolor="#fff2cc"];
+a [label="Tuyến tính\nX = x, Y = y"]; b [label="Hàm mũ y = a·x^b\nX = lg x, Y = lg y"];
+c [label="Mũ e y = a·e^(bx)\nX = x, Y = ln y"]; d [label="Logarit y = a + b·ln x\nX = ln x, Y = y"];
+ls [label="Bình phương tối thiểu trên (X, Y):\nA1 = (nΣXY - ΣXΣY)/(nΣX² - (ΣX)²)\nA0 = Ȳ - A1·X̄"];
+ng [label="Đổi ngược hệ số:\nhàm mũ: a = 10^A0, b = A1\nmũ e: a = e^A0, b = A1"];
+r [label="r² = (St - Sr)/St trên dữ liệu gốc"];
+out [label="Xuất phương trình, r², giá trị dự đoán, đồ thị", shape=parallelogram];
+bd->in->m; m->a; m->b; m->c; m->d; a->ls; b->ls; c->ls; d->ls; ls->ng->r->out->kt; }

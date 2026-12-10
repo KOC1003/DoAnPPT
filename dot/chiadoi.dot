@@ -1,0 +1,11 @@
+digraph G { graph [fontname="DejaVu Sans", dpi=150, nodesep=0.3, ranksep=0.3]; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#eef4fb"]; edge [fontname="DejaVu Sans", fontsize=10]; bd [label="Bắt đầu", shape=oval, fillcolor="#d5e8d4"]; kt [label="Kết thúc", shape=oval, fillcolor="#d5e8d4"];
+in [label="Nhập f(x), a, b, sai số ε", shape=parallelogram];
+c0 [label="f(a)·f(b) < 0 ?", shape=diamond, fillcolor="#fff2cc"];
+err [label="Báo lỗi: khoảng không chắc có nghiệm", fillcolor="#f8cecc"];
+s1 [label="c = (a + b)/2, n = n + 1"];
+c1 [label="f(c) = 0 hoặc (b - a)/2 < ε ?", shape=diamond, fillcolor="#fff2cc"];
+c2 [label="f(a)·f(c) < 0 ?", shape=diamond, fillcolor="#fff2cc"];
+s2 [label="b = c"]; s3 [label="a = c"];
+out [label="Xuất nghiệm c, số lần lặp n", shape=parallelogram];
+bd->in->c0; c0->err [label="Sai"]; err->kt; c0->s1 [label="Đúng"]; s1->c1; c1->out [label="Đúng"]; c1->c2 [label="Sai"];
+c2->s2 [label="Đúng"]; c2->s3 [label="Sai"]; s2->s1; s3->s1; out->kt; }

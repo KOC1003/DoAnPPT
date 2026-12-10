@@ -1,0 +1,14 @@
+digraph G { graph [fontname="DejaVu Sans", dpi=150, nodesep=0.3, ranksep=0.3]; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#eef4fb"]; edge [fontname="DejaVu Sans", fontsize=10]; bd [label="Bắt đầu", shape=oval, fillcolor="#d5e8d4"]; kt [label="Kết thúc", shape=oval, fillcolor="#d5e8d4"];
+in [label="Nhập f(x), a, b, ε, hàm lặp g(x)", shape=parallelogram];
+c0 [label="Có nhập g(x) ?", shape=diamond, fillcolor="#fff2cc"];
+g [label="Tự tạo g(x) = x - f(x)/f'(c)\nc = (a + b)/2"];
+q [label="Ước lượng q = max|g'(x)| trên [a, b]\n(q ≥ 1 thì cảnh báo)"];
+s0 [label="x0 = (a + b)/2, n = 0"];
+s1 [label="x1 = g(x0), n = n + 1"];
+c1 [label="|x1 - x0| < ε ?", shape=diamond, fillcolor="#fff2cc"];
+c2 [label="n < số lần lặp tối đa ?", shape=diamond, fillcolor="#fff2cc"];
+s2 [label="x0 = x1"];
+err [label="Báo lỗi: không hội tụ", fillcolor="#f8cecc"];
+out [label="Xuất nghiệm x1, số lần lặp n", shape=parallelogram];
+bd->in->c0; c0->g [label="Không"]; c0->q [label="Có"]; g->q->s0->s1->c1; c1->out [label="Đúng"]; c1->c2 [label="Sai"];
+c2->s2 [label="Đúng"]; s2->s1; c2->err [label="Sai"]; out->kt; err->kt; }

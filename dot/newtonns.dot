@@ -1,0 +1,9 @@
+digraph G { graph [fontname="DejaVu Sans", dpi=150, nodesep=0.3, ranksep=0.3]; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#eef4fb"]; edge [fontname="DejaVu Sans", fontsize=10]; bd [label="Bắt đầu", shape=oval, fillcolor="#d5e8d4"]; kt [label="Kết thúc", shape=oval, fillcolor="#d5e8d4"];
+in [label="Nhập x = [x1..xn], y = [y1..yn], điểm cần nội suy xp", shape=parallelogram];
+ck [label="Kiểm tra: cùng số phần tử, x không trùng"];
+t [label="Lập bảng tỷ sai phân\nT(i,1) = y(i)\nT(i,k) = (T(i+1,k-1) - T(i,k-1)) / (x(i+k-1) - x(i))"];
+d [label="Hệ số Newton: d = T(1, :)"];
+p [label="Khai triển đa thức:\nP(x) = d1 + d2(x - x1) + d3(x - x1)(x - x2) + ...\n(nhân đa thức bằng conv)"];
+v [label="Tính P(xp) theo lược đồ Horner:\np = dn; p = p·(xp - xk) + dk, k = n-1 → 1"];
+out [label="Xuất đa thức P(x) và giá trị P(xp)", shape=parallelogram];
+bd->in->ck->t->d->p->v->out->kt; }
